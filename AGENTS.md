@@ -2,6 +2,17 @@
 
 Guidelines for AI agents working in this repository.
 
+## Fork
+
+This checkout is the silverheep fork. `origin` is `silverheep/hig-doctor`; `upstream` is
+`raintree-technology/hig-doctor`, the original.
+
+- Pull requests go to the fork. Pass `--repo silverheep/hig-doctor` on every `gh pr` command.
+- The update check (`hig-skills-update`) fetches raintree's `VERSIONS.md`, so it compares
+  against `upstream`. The fork is usually ahead; only a higher upstream version is an update.
+- The content refresh (`hig-content-refresh`) reads Apple's live site, not `upstream`. Its
+  pull request goes to the fork.
+
 ## Repository Overview
 
 This repository contains **Agent Skills** following the [Agent Skills specification](https://agentskills.io/specification). It provides Apple Human Interface Guidelines reference material structured for AI agent consumption.
@@ -27,6 +38,17 @@ per-package `bun test` / `bun run audit` / `bun run build`). The parts you can't
   `cd packages/hig-doctor/src-termcast && bun run audit <directory> --fail-on-claims`
 - **Running the MCP server outside the repo** needs the skills dir passed explicitly:
   `HIG_SKILLS_DIR=/path/to/skills hig-mcp`
+
+## Adding or Editing Skills
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the skill layout, required frontmatter and sections,
+audit-rule and MCP-tool steps, and releases. `npm run validate` checks the skill rules.
+
+- Keep "when to use this skill" in the frontmatter `description`, not in a body section.
+- `hig-project-context` has its own required sections: Gathering Context, Context Document
+  Template, Related Skills.
+- `scripts/legal-hardening-deep.ts --apply` is destructive: it drops Apple's prose from the
+  reference files. Run it without `--apply` first and review the summary.
 
 ## Description Field Best Practices
 
@@ -115,7 +137,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 - [ ] `version` field present and matches VERSIONS.md
 - [ ] `description` is 1-1024 chars with trigger phrases
 - [ ] `SKILL.md` is under 500 lines
-- [ ] `SKILL.md` includes all required sections (Key Principles, Reference Index, Output Format, Questions to Ask, Related Skills)
+- [ ] `SKILL.md` includes all required sections (Key Principles, Reference Index, Output Format, Questions to Ask, Related Skills; `hig-project-context` differs, see above)
 - [ ] Reference files are in `references/` directory
 - [ ] Cross-references to related skills are accurate
 - [ ] No broken links in reference index table
