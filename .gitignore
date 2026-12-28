@@ -1,5 +1,9 @@
 _raw/
-.claude/
+# Ignore .claude/ contents (worktrees, local settings) but keep repo-shared skills.
+# Must be `.claude/*`, not `.claude/` — git won't descend into an excluded directory,
+# so a negation under `.claude/` would never be reached.
+.claude/*
+!.claude/skills/
 .DS_Store
 node_modules/
 packages/hig-doctor/src-mcp/dist/
